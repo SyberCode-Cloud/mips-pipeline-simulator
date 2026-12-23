@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شبیه‌ساز Pipeline پردازنده MIPS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo" data-icon="chip"></div>
+    <div>
+      <h1>شبیه‌ساز Pipeline پردازنده MIPS</h1>
+      <p>سفر هر دستور را داخل پردازنده، سیکل به سیکل ببینید.</p>
+    </div>
+  </header>
+  <main>
+    <section class="wide">
+      <div id="stages"></div>
+      <div class="bar"><div id="progress"></div></div>
+      <p id="events"></p>
+    </section>
+    <section>
+      <h2 data-icon="code">کد اسمبلی</h2>
+      <label>مثال: <select id="examples"></select></label>
+      <textarea id="code" dir="ltr" spellcheck="false" rows="11"></textarea>
+      <label class="switch"><input type="checkbox" id="forwarding" checked><i></i> Forwarding فعال</label>
+      <div class="buttons">
+        <button id="step" data-icon="next">یک سیکل</button>
+        <button id="back" data-icon="prev">برگشت</button>
+        <button id="run" data-icon="play"><span>اجرا</span></button>
+        <button id="finish" data-icon="end">تا آخر</button>
+        <button id="load" data-icon="reset">از اول</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+    <section>
+      <h2 data-icon="gauge">عملکرد</h2>
+      <div id="stats"></div>
+    </section>
+    <section class="wide">
+      <h2 data-icon="table">نمودار Pipeline</h2>
+      <div class="scroll" dir="ltr"><table id="diagram"></table></div>
+    </section>
+    <section>
+      <h2 data-icon="grid">رجیسترها</h2>
+      <div id="regs" class="grid" dir="ltr"></div>
+    </section>
+    <section>
+      <h2 data-icon="memory">حافظه</h2>
+      <div id="memory" class="grid" dir="ltr"></div>
+    </section>
+  </main>
+  <script src="icons.js"></script>
+  <script src="assembler.js"></script>
+  <script src="cpu.js"></script>
+  <script src="examples.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
